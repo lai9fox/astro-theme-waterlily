@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-wl-light-gray: rgba(0, 0, 0, 0.10);
+  --color-wl-primary-black: #0A0A0A;
+  --color-wl-secondary-black: #717182;
+  --color-wl-hover-foreground: #e9ebef;
+}
+
+.responsive-width {
+  @apply max-w-160 md:max-w-3xl lg:max-w-5xl transition-all mx-auto px-4 py-8;
+}

@@ -1,16 +1,37 @@
 ---
-
+import Layout from "../layouts/index.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+    <h1 class="text-3xl font-bold text-wl-primary-black mb-8">欢迎</h1>
+    
+    <div class="space-y-6">
+      <p class="text-wl-secondary-black">这是第一个页面的内容。</p>
+      
+      <!-- 测试内容：当内容不足时，Footer 应该在底部 -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-semibold text-wl-primary-black">测试布局</h2>
+        <p class="text-wl-secondary-black">
+          这个布局实现了以下效果：
+        </p>
+        <ul class="list-disc list-inside space-y-2 text-wl-secondary-black">
+          <li>当内容不足填满整个屏幕时，Footer 自动贴底</li>
+          <li>当内容超出屏幕高度时，Header 变成 sticky 布局</li>
+          <li>main 和 Footer 可以正常滚动</li>
+        </ul>
+      </div>
+
+      <!-- 添加更多内容来测试滚动 -->
+      <!-- <div class="space-y-4">
+        {Array.from({ length: 20 }, (_, i) => (
+          <div class="p-4 border border-wl-light-gray rounded-lg">
+            <h3 class="font-semibold text-wl-primary-black">文章标题 {i + 1}</h3>
+            <p class="text-wl-secondary-black mt-2">
+              这是文章 {i + 1} 的摘要内容。这里有一些示例文本来展示页面的布局效果。
+              当页面内容足够多时，会出现滚动条，此时 Header 会保持在顶部。
+            </p>
+          </div>
+        ))}
+      </div> -->
+    </div>
+</Layout>

@@ -9,6 +9,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.14.3"
+    "@astrojs/vue": "^5.1.1",
+    "@tailwindcss/vite": "^4.1.14",
+    "astro": "^5.14.3",
+    "lucide-vue-next": "^0.545.0",
+    "tailwindcss": "^4.1.14",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@lai9fox/eslint-config": "^2.3.0",
+    "eslint": "^9.37.0",
+    "globals": "^16.4.0"
   }
 }
