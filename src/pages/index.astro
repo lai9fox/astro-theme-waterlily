@@ -1,37 +1,49 @@
 ---
-import Layout from "../layouts/index.astro";
+import Layout from "../layouts/index.astro"
+import BlogCard from "../components/blog-card.vue"
+import { getCollection } from "astro:content"
+const postInfos = [
+  { value: 1200, label: "文章" },
+  { value: 35, label: "标签" },
+  { value: 10, label: "分类" },
+  { value: 4500, label: "分钟" },
+]
+
+const articles = await getCollection("articles")
 ---
 
-<Layout>
-    <h1 class="text-3xl font-bold text-wl-primary-black mb-8">欢迎</h1>
-    
-    <div class="space-y-6">
-      <p class="text-wl-secondary-black">这是第一个页面的内容。</p>
-      
-      <!-- 测试内容：当内容不足时，Footer 应该在底部 -->
-      <div class="space-y-4">
-        <h2 class="text-xl font-semibold text-wl-primary-black">测试布局</h2>
-        <p class="text-wl-secondary-black">
-          这个布局实现了以下效果：
-        </p>
-        <ul class="list-disc list-inside space-y-2 text-wl-secondary-black">
-          <li>当内容不足填满整个屏幕时，Footer 自动贴底</li>
-          <li>当内容超出屏幕高度时，Header 变成 sticky 布局</li>
-          <li>main 和 Footer 可以正常滚动</li>
-        </ul>
-      </div>
+<script define:vars={{ articles }}>
+  // 这会输出到浏览器控制台
+  console.log("浏览器端 articles:", articles)
+</script>
 
-      <!-- 添加更多内容来测试滚动 -->
-      <!-- <div class="space-y-4">
-        {Array.from({ length: 20 }, (_, i) => (
-          <div class="p-4 border border-wl-light-gray rounded-lg">
-            <h3 class="font-semibold text-wl-primary-black">文章标题 {i + 1}</h3>
-            <p class="text-wl-secondary-black mt-2">
-              这是文章 {i + 1} 的摘要内容。这里有一些示例文本来展示页面的布局效果。
-              当页面内容足够多时，会出现滚动条，此时 Header 会保持在顶部。
-            </p>
-          </div>
-        ))}
-      </div> -->
+<Layout>
+  <!-- <div class="flex flex-col gap-8">
+    <div>
+      <div class="mb-4 text-center text-4xl font-bold">
+        一段的文本一段的文本一段的文本
+      </div>
+      <div class="text-center text-wl-secondary-black text-xl">
+        在这里分享技术见解、生活感悟和创意想法
+      </div>
     </div>
+    <div
+      class="border border-wl-light-gray rounded-[10px] p-4.25 flex gap-4 justify-center"
+    >
+      {
+        postInfos.map((info) => (
+          <div class="flex-1 flex flex-col items-center gap-1">
+            <div class="text-2xl font-bold">
+              {Intl.NumberFormat().format(info.value)}
+            </div>
+            <div class="text-sm text-wl-secondary-black">{info.label}</div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="flex flex-col gap-6">
+      <div class="text-wl-primary-black text-2xl font-semibold">最新文章</div>
+      {articles.map((article) => <BlogCard v-bind={{ ...article.data }} />)}
+    </div>
+  </div> -->
 </Layout>
